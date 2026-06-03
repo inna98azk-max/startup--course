@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>START UP — Таргетолог курсы</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --white: #f5f0e8;
+    --gold: #e8b84b;
+    --gold-dim: #c49a32;
+    --orange: #f25c2a;
+    --gray: #1a1a1a;
+    --gray2: #2a2a2a;
+    --muted: #888;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Manrope', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 70% 40%, rgba(232,184,75,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 40% at 10% 80%, rgba(242,92,42,0.08) 0%, transparent 50%);
+    z-index: 0;
+  }
+
+  .hero-grid-lines {
+    position: absolute; inset: 0; z-index: 0;
+    background-image:
+      linear-gradient(rgba(232,184,75,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(232,184,75,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  nav {
+    position: relative; z-index: 10;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 28px 60px;
+    border-bottom: 1px solid rgba(232,184,75,0.15);
+  }
+
+  .logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 4px;
+    color: var(--gold);
+  }
+
+  .nav-cta {
+    background: var(--gold);
+    color: var(--black);
+    font-family: 'Manrope', sans-serif;
+    font-weight: 800;
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 12px 28px;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+    text-decoration: none;
+  }
+  .nav-cta:hover { background: var(--orange); transform: translateY(-1px); }
+
+  .hero-content {
+    position: relative; z-index: 10;
+    display: flex; flex-direction: column;
+    justify-content: center;
+    padding: 60px 60px 40px;
+    max-width: 900px;
+  }
+
+  .hero-label {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-size: 11px; font-weight: 700; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 32px;
+  }
+  .hero-label::before {
+    content: '';
+    display: block; width: 32px; height: 2px;
+    background: var(--gold);
+  }
+
+  h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(72px, 10vw, 140px);
+    line-height: 0.9;
+    letter-spacing: 2px;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+
+  h1 .accent { color: var(--gold); }
+  h1 .accent-orange { color: var(--orange); }
+
+  .hero-sub {
+    font-size: clamp(16px, 2vw, 22px);
+    font-weight: 300;
+    color: rgba(245,240,232,0.7);
+    margin: 28px 0 48px;
+    max-width: 560px;
+    line-height: 1.6;
+  }
+
+  .hero-cta-row {
+    display: flex; align-items: center; gap: 24px; flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: var(--black);
+    font-weight: 800;
+    font-size: 14px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 18px 44px;
+    border: none; cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--orange); transform: translateY(-2px); }
+
+  .btn-ghost {
+    border: 1px solid rgba(245,240,232,0.3);
+    color: var(--white);
+    font-weight: 600;
+    font-size: 14px;
+    padding: 17px 36px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+
+  .hero-stats {
+    position: relative; z-index: 10;
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    border-top: 1px solid rgba(232,184,75,0.15);
+  }
+
+  .stat {
+    padding: 36px 60px;
+    border-right: 1px solid rgba(232,184,75,0.1);
+  }
+  .stat:last-child { border-right: none; }
+
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 52px;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--muted);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-top: 6px;
+  }
+
+  /* ── SECTION BASE ── */
+  section { padding: 100px 60px; }
+
+  .section-label {
+    font-size: 11px; font-weight: 700; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 20px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .section-label::after {
+    content: ''; flex: 1; max-width: 60px;
+    height: 1px; background: var(--gold);
+  }
+
+  h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(40px, 5vw, 72px);
+    line-height: 1;
+    letter-spacing: 1px;
+    margin-bottom: 60px;
+  }
+
+  /* ── PROGRAM ── */
+  .program { background: var(--gray); }
+
+  .modules-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 2px;
+  }
+
+  .module {
+    background: var(--black);
+    padding: 40px 36px;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+  }
+  .module:hover { background: #111; }
+  .module::before {
+    content: '';
+    position: absolute; top: 0; left: 0;
+    width: 3px; height: 0;
+    background: var(--gold);
+    transition: height 0.4s;
+  }
+  .module:hover::before { height: 100%; }
+
+  .module-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px;
+    color: rgba(232,184,75,0.2);
+    line-height: 1;
+    margin-bottom: 16px;
+  }
+
+  .module-title {
+    font-weight: 700;
+    font-size: 17px;
+    margin-bottom: 12px;
+    color: var(--white);
+  }
+
+  .module-desc {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  /* ── OUTCOMES ── */
+  .outcomes-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: start;
+  }
+
+  .outcome-list { list-style: none; }
+  .outcome-list li {
+    display: flex; align-items: flex-start; gap: 16px;
+    padding: 20px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+  .outcome-list li::before {
+    content: '→';
+    color: var(--gold);
+    font-size: 18px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .outcome-card {
+    background: var(--gray);
+    padding: 48px 44px;
+    position: relative;
+    overflow: hidden;
+  }
+  .outcome-card::after {
+    content: '₸';
+    position: absolute;
+    right: -10px; bottom: -20px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 200px;
+    color: rgba(232,184,75,0.06);
+    line-height: 1;
+  }
+
+  .outcome-card-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 72px;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .outcome-card-label {
+    font-size: 14px;
+    color: var(--muted);
+    margin-top: 8px;
+    line-height: 1.5;
+  }
+
+  .outcome-divider {
+    width: 40px; height: 2px;
+    background: var(--orange);
+    margin: 32px 0;
+  }
+
+  /* ── FOR WHOM ── */
+  .forwhom { background: var(--gray); }
+
+  .forwhom-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 2px;
+  }
+
+  .forwhom-card {
+    background: var(--black);
+    padding: 36px 32px;
+    transition: background 0.3s;
+  }
+  .forwhom-card:hover { background: #0f0f0f; }
+
+  .forwhom-icon {
+    font-size: 32px;
+    margin-bottom: 16px;
+  }
+
+  .forwhom-title {
+    font-weight: 700;
+    font-size: 16px;
+    margin-bottom: 10px;
+  }
+
+  .forwhom-desc {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  /* ── PERSONAL ── */
+  .personal-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .personal-features { display: flex; flex-direction: column; gap: 2px; }
+
+  .personal-feature {
+    background: var(--gray);
+    padding: 28px 32px;
+    display: flex; gap: 20px; align-items: flex-start;
+    transition: background 0.3s;
+  }
+  .personal-feature:hover { background: #222; }
+
+  .pf-icon {
+    width: 40px; height: 40px;
+    background: rgba(232,184,75,0.1);
+    border: 1px solid rgba(232,184,75,0.2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  .pf-title { font-weight: 700; font-size: 15px; margin-bottom: 4px; }
+  .pf-desc { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+  .personal-quote {
+    padding: 48px;
+    border: 1px solid rgba(232,184,75,0.2);
+    position: relative;
+  }
+  .personal-quote::before {
+    content: '"';
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 120px;
+    color: rgba(232,184,75,0.15);
+    position: absolute;
+    top: -20px; left: 36px;
+    line-height: 1;
+  }
+
+  .quote-text {
+    font-size: 20px;
+    font-weight: 300;
+    line-height: 1.7;
+    color: var(--white);
+    margin-bottom: 32px;
+  }
+
+  .quote-author {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  /* ── PRICING ── */
+  .pricing { background: var(--gray); }
+
+  .pricing-card {
+    max-width: 600px;
+    margin: 0 auto;
+    background: var(--black);
+    padding: 60px;
+    position: relative;
+    overflow: hidden;
+  }
+  .pricing-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--orange));
+  }
+
+  .pricing-badge {
+    display: inline-block;
+    background: rgba(232,184,75,0.1);
+    border: 1px solid rgba(232,184,75,0.3);
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    margin-bottom: 32px;
+  }
+
+  .pricing-amount {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 80px;
+    color: var(--white);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .pricing-period {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 40px;
+  }
+
+  .pricing-features {
+    list-style: none;
+    margin-bottom: 48px;
+    display: flex; flex-direction: column; gap: 14px;
+  }
+
+  .pricing-features li {
+    display: flex; align-items: center; gap: 14px;
+    font-size: 15px;
+  }
+
+  .pricing-features li::before {
+    content: '✓';
+    width: 22px; height: 22px;
+    background: rgba(232,184,75,0.15);
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .btn-full {
+    width: 100%;
+    background: var(--gold);
+    color: var(--black);
+    font-weight: 800;
+    font-size: 14px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 22px;
+    border: none; cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+    display: block;
+    text-align: center;
+  }
+  .btn-full:hover { background: var(--orange); }
+
+  /* ── GUARANTEE ── */
+  .guarantee-inner {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 60px;
+    align-items: center;
+    max-width: 800px;
+    margin: 0 auto;
+    border: 1px solid rgba(232,184,75,0.2);
+    padding: 60px;
+  }
+
+  .g-badge {
+    width: 100px; height: 100px;
+    border: 2px solid var(--gold);
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    flex-shrink: 0;
+  }
+
+  .g-badge-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .g-badge-label {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .g-text h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+  }
+
+  .g-text p {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  /* ── CTA ── */
+  .cta-section {
+    background: var(--gold);
+    padding: 100px 60px;
+    text-align: center;
+  }
+
+  .cta-section h2 {
+    color: var(--black);
+    margin-bottom: 16px;
+  }
+
+  .cta-section p {
+    color: rgba(10,10,10,0.6);
+    font-size: 18px;
+    margin-bottom: 48px;
+  }
+
+  .btn-dark {
+    background: var(--black);
+    color: var(--gold);
+    font-weight: 800;
+    font-size: 14px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 20px 56px;
+    border: none; cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn-dark:hover { background: #1a1a1a; transform: translateY(-2px); }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 40px 60px;
+    border-top: 1px solid rgba(232,184,75,0.1);
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 16px;
+  }
+
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 4px;
+    color: var(--gold);
+  }
+
+  footer p {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-content > * {
+    animation: fadeUp 0.8s ease both;
+  }
+  .hero-label { animation-delay: 0.1s; }
+  h1 { animation-delay: 0.25s; }
+  .hero-sub { animation-delay: 0.4s; }
+  .hero-cta-row { animation-delay: 0.55s; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 20px 24px; }
+    section { padding: 70px 24px; }
+    .hero-content { padding: 40px 24px 32px; }
+    .hero-stats { grid-template-columns: 1fr; }
+    .stat { padding: 24px; border-right: none; border-bottom: 1px solid rgba(232,184,75,0.1); }
+    .outcomes-inner { grid-template-columns: 1fr; }
+    .personal-inner { grid-template-columns: 1fr; }
+    .guarantee-inner { grid-template-columns: 1fr; text-align: center; }
+    .g-badge { margin: 0 auto; }
+    .pricing-card { padding: 36px 28px; }
+    .cta-section { padding: 70px 24px; }
+    footer { padding: 28px 24px; flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<header class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid-lines"></div>
+
+  <nav>
+    <div class="logo">START UP</div>
+    <a href="https://wa.me/77005500259" class="nav-cta">WhatsApp-та жазу</a>
+  </nav>
+
+  <!-- HERO CONTENT -->
+  <div class="hero-content">
+    <div class="hero-label">Таргетолог курсы · 2 ай</div>
+    <h1>
+      <span class="accent">500 000₸</span><br>
+      <span>2 АЙДА</span><br>
+      <span class="accent-orange">ТАП</span>
+    </h1>
+    <p class="hero-sub">
+      Стратегиядан бастап нақты клиентке дейін — таргеттің толық жүйесін меңгеріп, алғашқы ақшаңды кур­с ішінде тап.
+    </p>
+    <div class="hero-cta-row">
+      <a href="https://wa.me/77005500259" class="btn-primary">WhatsApp-та жазылу →</a>
+      <a href="#program" class="btn-ghost">Бағдарлама</a>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num">2 АЙ</div>
+      <div class="stat-label">Курс ұзақтығы</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">1:1</div>
+      <div class="stat-label">Жеке жұмыс</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">500K₸</div>
+      <div class="stat-label">Мақсатты табыс</div>
+    </div>
+  </div>
+</header>
+
+<!-- PROGRAM -->
+<section class="program" id="program">
+  <div class="section-label">Бағдарлама</div>
+  <h2>НЕ ҮЙРЕНЕСІҢ?</h2>
+  <div class="modules-grid">
+    <div class="module">
+      <div class="module-num">01</div>
+      <div class="module-title">Стратегия & Анализ</div>
+      <div class="module-desc">Нарықты, бәсекелесті және мақсатты аудиторияны талдау. Жеңетін стратегия құру.</div>
+    </div>
+    <div class="module">
+      <div class="module-num">02</div>
+      <div class="module-title">Воронка түрлері</div>
+      <div class="module-desc">Lead магнит, трипваер, негізгі өнім — воронканы нуль­ден жинау және оптимизациялау.</div>
+    </div>
+    <div class="module">
+      <div class="module-num">03</div>
+      <div class="module-title">Лендинг & Сайт</div>
+      <div class="module-desc">Конверсиялы лендинг жасау. Дизайн принциптері, оффер жазу, A/B тест.</div>
+    </div>
+    <div class="module">
+      <div class="module-num">04</div>
+      <div class="module-title">Лид Генерация</div>
+      <div class="module-desc">Facebook/Instagram арқылы жылы лидтер тарту. Баға оптимизациясы.</div>
+    </div>
+    <div class="module">
+      <div class="module-num">05</div>
+      <div class="module-title">ЦПЛ Реклама</div>
+      <div class="module-desc">Cost Per Lead кабинетті баптау, пиксель, ретаргет аудиторий және Look­alike.</div>
+    </div>
+    <div class="module">
+      <div class="module-num">06</div>
+      <div class="module-title">Парақша Упаковка</div>
+      <div class="module-desc">Инстаграм/Facebook парақшасын профессионал деңгейде безендіру және сату.</div>
+    </div>
+  </div>
+</section>
+
+<!-- OUTCOMES -->
+<section id="outcomes">
+  <div class="section-label">Нәтиже</div>
+  <h2>КУРСТАН КЕЙІН</h2>
+  <div class="outcomes-inner">
+    <ul class="outcome-list">
+      <li>Таргетолог ретінде алғашқы клиентіңді таба аласың</li>
+      <li>Стратегия мен воронка жасай аласың</li>
+      <li>Лендинг бетін өз бетіңше жасайсың</li>
+      <li>Рекламаны оптимизациялап, бюджетті үнемдейсің</li>
+      <li>Инстаграм парақшаңды сататындай етіп безендіресің</li>
+      <li>Клиент жоқ болса — бізден нақты клиент беріледі</li>
+    </ul>
+    <div class="outcome-card">
+      <div class="outcome-card-num">500 000₸</div>
+      <div class="outcome-card-label">Курс бітіргеннен кейінгі<br>мақсатты ай сайынғы табыс</div>
+      <div class="outcome-divider"></div>
+      <div class="outcome-card-num" style="font-size: 40px;">2 АЙ</div>
+      <div class="outcome-card-label">Ішінде нақты нәтижеге<br>жетуге болады</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOR WHOM -->
+<section class="forwhom">
+  <div class="section-label">Кімге арналған</div>
+  <h2>БҰЛ КУРС — САҒАН</h2>
+  <div class="forwhom-grid">
+    <div class="forwhom-card">
+      <div class="forwhom-icon">🚀</div>
+      <div class="forwhom-title">Нуль­ден бастайтындарға</div>
+      <div class="forwhom-desc">Таргет туралы ештеңе білмесеңде — толық жүйемен үйретеміз.</div>
+    </div>
+    <div class="forwhom-card">
+      <div class="forwhom-icon">💼</div>
+      <div class="forwhom-title">Фрилансер болғысы келетіндерге</div>
+      <div class="forwhom-desc">Үйден отырып айына 500K₸+ табу мүмкіндігі.</div>
+    </div>
+    <div class="forwhom-card">
+      <div class="forwhom-icon">📈</div>
+      <div class="forwhom-title">Бизнес иелеріне</div>
+      <div class="forwhom-desc">Өз бизнесіңді өзің жарнамаласаңыз, шығынды азайтасыз.</div>
+    </div>
+    <div class="forwhom-card">
+      <div class="forwhom-icon">🔄</div>
+      <div class="forwhom-title">Мамандық ауыстыратындарға</div>
+      <div class="forwhom-desc">Сұранысты мамандықта жылдам бастау жасаңыз.</div>
+    </div>
+  </div>
+</section>
+
+<!-- PERSONAL -->
+<section>
+  <div class="section-label">Жеке жұмыс</div>
+  <h2>1:1 ФОРМАТ</h2>
+  <div class="personal-inner">
+    <div class="personal-features">
+      <div class="personal-feature">
+        <div class="pf-icon">🎯</div>
+        <div>
+          <div class="pf-title">Жеке менторлық</div>
+          <div class="pf-desc">Әрбір оқушымен жеке жұмыс жасалады. Сіздің қарқыныңыз — сіздің жоспарыңыз.</div>
+        </div>
+      </div>
+      <div class="personal-feature">
+        <div class="pf-icon">👥</div>
+        <div>
+          <div class="pf-title">Клиент беріледі</div>
+          <div class="pf-desc">Практика үшін клиент жоқ болса — біз нақты клиент беріп, тәжірибе жинатамыз.</div>
+        </div>
+      </div>
+      <div class="personal-feature">
+        <div class="pf-icon">💬</div>
+        <div>
+          <div class="pf-title">Тұрақты байланыс</div>
+          <div class="pf-desc">Сұрақ туса — кез­келген уақытта жауап аласыз. Жалғыз қалмайсыз.</div>
+        </div>
+      </div>
+      <div class="personal-feature">
+        <div class="pf-icon">✅</div>
+        <div>
+          <div class="pf-title">Тапсырмаларды тексеру</div>
+          <div class="pf-desc">Кейстеріңіз бен рекламаларыңызды жеке талдап, қате­лерді түзетеміз.</div>
+        </div>
+      </div>
+    </div>
+    <div class="personal-quote">
+      <p class="quote-text">
+        Мен сізбен жеке отырып жұмыс жасаймын. Себебі барлығы бірдей нуль­ден бастамайды — кімнің бизнесі бар, кімнің жоқ. Сіздің жағдайыңызға сай стратегия жасаймыз.
+      </p>
+      <div class="quote-author">Куратор · START UP</div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+  <div class="section-label">Баға</div>
+  <h2>ИНВЕСТИЦИЯ</h2>
+  <div class="pricing-card">
+    <div class="pricing-badge">Толық бағдарлама</div>
+    <div class="pricing-amount">250 000₸</div>
+    <div class="pricing-period">Толық төлем · 2 айлық бағдарлама</div>
+    <ul class="pricing-features">
+      <li>Стратегия, анализ, воронка — толық бағдарлама</li>
+      <li>Лендинг & сайт жасау</li>
+      <li>ЦПЛ арқылы реклама баптау</li>
+      <li>Парақша упаковкасы</li>
+      <li>Жеке менторлық (1:1 формат)</li>
+      <li>Практика үшін нақты клиент</li>
+      <li>Тапсырмаларды жеке тексеру</li>
+      <li>Куратормен тұрақты байланыс</li>
+    </ul>
+    <a href="https://wa.me/77005500259" class="btn-full">WhatsApp арқылы жазылу →</a>
+  </div>
+</section>
+
+<!-- GUARANTEE -->
+<section>
+  <div class="guarantee-inner">
+    <div class="g-badge">
+      <div class="g-badge-num">100%</div>
+      <div class="g-badge-label">Нәтиже</div>
+    </div>
+    <div class="g-text">
+      <h3>ПРАКТИКАЛЫҚ НӘТИЖЕ КЕПІЛІ</h3>
+      <p>Курс бітіргенде нақты кейстеріңіз болады. Клиент жоқ болса — біз беріп, сіз практика жасайсыз. Теория ғана емес — нақты жұмыс.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <h2 style="color: var(--black);">БҮГІН БАСТАЙМЫЗ БА?</h2>
+  <p>Орын шектеулі — жеке форматта жұмыс жасалады</p>
+  <a href="https://wa.me/77005500259" class="btn-dark">WhatsApp-та жазу →</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">START UP</div>
+  <p>© 2024 START UP Курсы · Таргетолог мамандығы</p>
+</footer>
+
+</body>
+</html>
